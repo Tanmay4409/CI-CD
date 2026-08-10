@@ -1,18 +1,23 @@
-name: CI Pipeline
+name: CI-CD Pipeline
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
-  build:
-  runs-on: ubuntu-latest
-  steps:
-    - uses: action/checkout@v5
-    - name: Display Message
-      run: echo "Building Application"
-    - name: Run Tests
-      run: echo "Testing Successfull"
-    - name: Deploy
-      run: echo "Deployment Successfull"
+  build-and-test:
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest
